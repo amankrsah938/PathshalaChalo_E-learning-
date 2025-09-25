@@ -11,8 +11,8 @@ const Footer = () => {
     <footer>
       <div className="footer-content">
         <p>
-          &copy; 2024 Your E-Learning Platform. All rights reserved. <br /> Made
-          with ❤️ <a href="">Prashant Kumar</a>
+          Copyright © 2025 Pathshala Chalo. All rights reserved. <br /> Made
+          By ❤️ <a href="">Aman Agarwal</a>
         </p>
         <div className="social-links">
           <a href="">

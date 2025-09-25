@@ -33,7 +33,7 @@ import adminRoutes from "./routes/admin.js";
 // using routes
 app.use("/api", userRoutes);
 app.use("/api", courseRoutes);
-app.use("/api", adminRoutes);
+app.use("/api", adminRoutes); 
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);

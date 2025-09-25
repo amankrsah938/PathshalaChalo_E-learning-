@@ -12,10 +12,9 @@ export const CourseContextProvider = ({ children }) => {
   async function fetchCourses() {
     try {
       const { data } = await axios.get(`${server}/api/course/all`);
-
       setCourses(data.courses);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching all courses:", error);
     }
   }
 
@@ -24,7 +23,7 @@ export const CourseContextProvider = ({ children }) => {
       const { data } = await axios.get(`${server}/api/course/${id}`);
       setCourse(data.course);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching course:", error);
     }
   }
 
@@ -35,10 +34,9 @@ export const CourseContextProvider = ({ children }) => {
           token: localStorage.getItem("token"),
         },
       });
-
       setMyCourse(data.courses);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching my courses:", error);
     }
   }
 
@@ -46,6 +44,7 @@ export const CourseContextProvider = ({ children }) => {
     fetchCourses();
     fetchMyCourse();
   }, []);
+
   return (
     <CourseContext.Provider
       value={{

@@ -29,7 +29,8 @@ export const UserContextProvider = ({ children }) => {
     } catch (error) {
       setBtnLoading(false);
       setIsAuth(false);
-      toast.error(error.response.data.message);
+      const message = error?.response?.data?.message || error.message || "Something went wrong";
+      toast.error(message);
     }
   }
 
@@ -48,7 +49,8 @@ export const UserContextProvider = ({ children }) => {
       navigate("/verify");
     } catch (error) {
       setBtnLoading(false);
-      toast.error(error.response.data.message);
+      const message = error?.response?.data?.message || error.message || "Something went wrong";
+      toast.error(message);
     }
   }
 
@@ -66,8 +68,9 @@ export const UserContextProvider = ({ children }) => {
       localStorage.clear();
       setBtnLoading(false);
     } catch (error) {
-      toast.error(error.response.data.message);
       setBtnLoading(false);
+      const message = error?.response?.data?.message || error.message || "Something went wrong";
+      toast.error(message);
     }
   }
 
@@ -83,7 +86,7 @@ export const UserContextProvider = ({ children }) => {
       setUser(data.user);
       setLoading(false);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching user:", error);
       setLoading(false);
     }
   }
@@ -91,6 +94,7 @@ export const UserContextProvider = ({ children }) => {
   useEffect(() => {
     fetchUser();
   }, []);
+
   return (
     <UserContext.Provider
       value={{
@@ -113,3 +117,4 @@ export const UserContextProvider = ({ children }) => {
 };
 
 export const UserData = () => useContext(UserContext);
+export default UserContext;

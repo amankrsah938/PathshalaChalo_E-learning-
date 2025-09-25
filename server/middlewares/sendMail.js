@@ -76,6 +76,7 @@ export const sendForgotMail = async (subject, data) => {
       pass: process.env.Password,
     },
   });
+  
 
   const html = `<!DOCTYPE html>
 <html lang="en">

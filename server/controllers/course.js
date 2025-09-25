@@ -6,6 +6,7 @@ import { User } from "../models/User.js";
 import crypto from "crypto";
 import { Payment } from "../models/Payment.js";
 import { Progress } from "../models/Progress.js";
+import path from "path";
 
 export const getAllCourses = TryCatch(async (req, res) => {
   const courses = await Courses.find();
@@ -24,7 +25,6 @@ export const getSingleCourse = TryCatch(async (req, res) => {
 
 export const fetchLectures = TryCatch(async (req, res) => {
   const lectures = await Lecture.find({ course: req.params.id });
-
   const user = await User.findById(req.user._id);
 
   if (user.role === "admin") {
@@ -41,7 +41,6 @@ export const fetchLectures = TryCatch(async (req, res) => {
 
 export const fetchLecture = TryCatch(async (req, res) => {
   const lecture = await Lecture.findById(req.params.id);
-
   const user = await User.findById(req.user._id);
 
   if (user.role === "admin") {
@@ -66,7 +65,6 @@ export const getMyCourses = TryCatch(async (req, res) => {
 
 export const checkout = TryCatch(async (req, res) => {
   const user = await User.findById(req.user._id);
-
   const course = await Courses.findById(req.params.id);
 
   if (user.subscription.includes(course._id)) {
@@ -89,9 +87,7 @@ export const checkout = TryCatch(async (req, res) => {
 });
 
 export const paymentVerification = TryCatch(async (req, res) => {
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } =
-    req.body;
-
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
   const body = razorpay_order_id + "|" + razorpay_payment_id;
 
   const expectedSignature = crypto
@@ -109,7 +105,6 @@ export const paymentVerification = TryCatch(async (req, res) => {
     });
 
     const user = await User.findById(req.user._id);
-
     const course = await Courses.findById(req.params.id);
 
     user.subscription.push(course._id);
@@ -147,11 +142,10 @@ export const addProgress = TryCatch(async (req, res) => {
   }
 
   progress.completedLectures.push(lectureId);
-
   await progress.save();
 
   res.status(201).json({
-    message: "new Progress added",
+    message: "New Progress added",
   });
 });
 
@@ -164,9 +158,7 @@ export const getYourProgress = TryCatch(async (req, res) => {
   if (!progress) return res.status(404).json({ message: "null" });
 
   const allLectures = (await Lecture.find({ course: req.query.course })).length;
-
   const completedLectures = progress[0].completedLectures.length;
-
   const courseProgressPercentage = (completedLectures * 100) / allLectures;
 
   res.json({
@@ -174,5 +166,32 @@ export const getYourProgress = TryCatch(async (req, res) => {
     completedLectures,
     allLectures,
     progress,
+  });
+});
+
+export const createCourse = TryCatch(async (req, res) => {
+  const { title, description, category, price, createdBy, duration } = req.body;
+  const file = req.file;
+
+  if (!file) {
+    return res.status(400).json({ message: "Course image is required" });
+  }
+
+  const filePath = path.join("uploads", file.filename);
+
+  const newCourse = await Courses.create({
+    title,
+    description,
+    category,
+    price,
+    createdBy,
+    duration,
+    poster: filePath,
+  });
+
+  res.status(201).json({
+    success: true,
+    message: "Course created successfully",
+    course: newCourse,
   });
 });
